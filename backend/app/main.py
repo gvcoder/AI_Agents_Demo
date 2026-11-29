@@ -13,6 +13,7 @@ from backend.app.api.routers import (
     p09_tree_of_thoughts,
     p10_self_consistency,
     p11_tool_use,
+    p12_agentic_rag,
 )
 
 app = FastAPI(
@@ -42,6 +43,7 @@ app.include_router(p08_reflection.router, prefix="/api")
 app.include_router(p09_tree_of_thoughts.router, prefix="/api")
 app.include_router(p10_self_consistency.router, prefix="/api")
 app.include_router(p11_tool_use.router, prefix="/api")
+app.include_router(p12_agentic_rag.router, prefix="/api")
 
 @app.get("/api/health")
 async def health_check():

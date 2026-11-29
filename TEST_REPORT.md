@@ -1,7 +1,7 @@
 # 🧪 Automated QA & Test Report
 
-**Last Updated:** 2026-11-27  
-**Implemented Patterns:** 11 / 20  
+**Last Updated:** 2026-11-29  
+**Implemented Patterns:** 12 / 20  
 **Build & Live Test Status:** ✅ PASS  
 
 ---
@@ -21,9 +21,10 @@
 | **09** | Tree of Thoughts (ToT) | Algorithmic Search (Beam/BFS) | ✅ `/api/p09-tree-of-thoughts/run` | ✅ PASS | ✅ PASS (`start → 2x (Branching → Score & Prune) → ★ Best Path → completed`) |
 | **10** | Self-Consistency | Native Asyncio | ✅ `/api/p10-self-consistency/run` | ✅ PASS | ✅ PASS (`start → 5x Sample → vote_tally → completed`) |
 | **11** | Tool Use | Pydantic AI | ✅ `/api/p11-tool-use/run` | ✅ PASS | ✅ PASS (`start → 4x (tool_call → observation) → completed`) |
+| **12** | Agentic RAG | LlamaIndex | ✅ `/api/p12-agentic-rag/run` | ✅ PASS | ✅ PASS (`start → 9x (Vector Query → Retrieved Chunks) → completed`) |
 
 ---
 
-## Latest Run Notes (2026-11-27)
-- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p11`) and frontend `vite build` passed.
-- **Live SSE Smoke Test (`p11-tool-use` on `gemini-3.8-flash`):** Returned `HTTP 200`; Pydantic AI agent executed 4 schema-validated tool calls (`2x get_cloud_spend`, `forecast_annual_run_rate`, `convert_currency`) and emitted `Final Answer` (`completed`).
+## Latest Run Notes (2026-11-29)
+- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p12`) and frontend `vite build` passed.
+- **Live SSE Smoke Test (`p12-agentic-rag` on `gemini-3.8-flash`):** Returned `HTTP 200`; LlamaIndex `FunctionAgent` executed 9 iterative `search_knowledge_base` vector queries across the 4 policy documents and emitted `Grounded Answer` (`completed`).

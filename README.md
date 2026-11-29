@@ -26,7 +26,7 @@ The 20 patterns are organized into 4 categories:
 
 ### 3. Capabilities (Tools, Retrieval, Memory & Safety)
 - [x] **11. Tool Use** (`Pydantic AI`) — Type-safe structured function calling with schema validation.
-- [ ] **12. Agentic RAG** (`LlamaIndex`) — Autonomous multi-turn retrieval with dynamic query rewriting and chunk grading.
+- [x] **12. Agentic RAG** (`LlamaIndex`) — Autonomous multi-turn retrieval with dynamic query rewriting and chunk grading.
 - [ ] **13. Memory** (`LlamaIndex / LangGraph`) — Dual-tier memory (short-term buffer + long-term vector/key-value store).
 - [ ] **14. Human-in-the-Loop** (`LangGraph`) — Graph breakpoints pausing high-stakes actions for operator review/approval.
 - [ ] **15. Guardrails** (`NeMo / Pydantic AI`) — Input/output perimeter safety against prompt injections and PII leakage.
@@ -184,4 +184,9 @@ AI_Agents_Demo/
 - **Implemented Pattern 11 (Tool Use)** with Pydantic AI:
   - **Type-Safe Tools**: `get_cloud_spend`, `convert_currency`, and `forecast_annual_run_rate` with `Literal` & Pydantic schema validation.
   - **Live Inspection**: Streams each `ToolCallPart` (JSON arguments) and `ToolReturnPart` (structured JSON result) via `agent.iter()` before emitting `Final Answer`.
+
+### Version 0.12.0 - Pattern 12: Agentic RAG
+- **Implemented Pattern 12 (Agentic RAG)** with LlamaIndex (`FunctionAgent` + `VectorStoreIndex`):
+  - **Multi-Document Vector Index**: Indexes 4 enterprise policy documents (Engineering SLA, Security Governance, FinOps Procurement, Incident Runbook) with cached `VectorStoreIndex`.
+  - **Autonomous Multi-Hop Retrieval**: Agent formulates focused `search_knowledge_base` queries, inspects chunk scores, rewrites/retries across domains, and cites source documents in `Grounded Answer`.
 

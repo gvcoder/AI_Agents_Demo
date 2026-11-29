@@ -174,13 +174,15 @@ export const PATTERNS = [
     num: "12",
     name: "Agentic RAG",
     category: "Capabilities",
+    endpoint: "/api/p12-agentic-rag/run",
     framework: "LlamaIndex",
     tagline: "Retrieval becomes a tool the agent can call, refine, and repeat.",
-    description: "Autonomous retrieval pipeline where the agent decides when to search, grades chunk relevance, and reformulates query keywords until satisfied.",
+    description: "Autonomous retrieval pipeline using LlamaIndex FunctionAgent + VectorStoreIndex where the agent decides when to search, inspects chunk scores, and rewrites queries for multi-hop questions.",
     flowDiagram: "Agent ➔ Query ➔ Vectors ➔ Chunks ➔ (Rewrite & Retry) ➔ Grounded Answer",
     idealFor: "Knowledge bases, multi-document cross-referencing, deep technical search.",
-    pros: ["Superior accuracy compared to naive single-shot RAG", "Self-correcting search queries"],
-    cons: ["Slower than naive RAG due to iterative evaluation"]
+    pros: ["Superior accuracy compared to naive single-shot RAG", "Self-correcting multi-hop search queries"],
+    cons: ["Slower than naive RAG due to iterative evaluation"],
+    sampleInput: "Suppose a SEV-1 incident occurs with suspected PII exposure while our GPU inference spend hits $13,500 this month. What are ALL the exact notification SLAs, log retention rules, and FinOps/deployment guardrails we must follow?"
   },
   {
     id: "p13",

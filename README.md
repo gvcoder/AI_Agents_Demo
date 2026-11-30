@@ -27,7 +27,7 @@ The 20 patterns are organized into 4 categories:
 ### 3. Capabilities (Tools, Retrieval, Memory & Safety)
 - [x] **11. Tool Use** (`Pydantic AI`) — Type-safe structured function calling with schema validation.
 - [x] **12. Agentic RAG** (`LlamaIndex`) — Autonomous multi-turn retrieval with dynamic query rewriting and chunk grading.
-- [ ] **13. Memory** (`LlamaIndex / LangGraph`) — Dual-tier memory (short-term buffer + long-term vector/key-value store).
+- [x] **13. Memory** (`LangGraph`) — Dual-tier memory (short-term buffer + long-term vector/key-value store).
 - [ ] **14. Human-in-the-Loop** (`LangGraph`) — Graph breakpoints pausing high-stakes actions for operator review/approval.
 - [ ] **15. Guardrails** (`NeMo / Pydantic AI`) — Input/output perimeter safety against prompt injections and PII leakage.
 
@@ -189,4 +189,9 @@ AI_Agents_Demo/
 - **Implemented Pattern 12 (Agentic RAG)** with LlamaIndex (`FunctionAgent` + `VectorStoreIndex`):
   - **Multi-Document Vector Index**: Indexes 4 enterprise policy documents (Engineering SLA, Security Governance, FinOps Procurement, Incident Runbook) with cached `VectorStoreIndex`.
   - **Autonomous Multi-Hop Retrieval**: Agent formulates focused `search_knowledge_base` queries, inspects chunk scores, rewrites/retries across domains, and cites source documents in `Grounded Answer`.
+
+### Version 0.13.0 - Pattern 13: Memory
+- **Implemented Pattern 13 (Memory)** with LangGraph (`MemorySaver` + `InMemoryStore`):
+  - **Short-Term Thread Context**: Bounded rolling conversation window per `thread_id` via `MemorySaver` checkpointer.
+  - **Long-Term Persistent Store**: Cross-session user namespace (`("memories", user_id)`) with automatic `recall_memory` before answering and `write_memory` structured fact extraction afterwards.
 

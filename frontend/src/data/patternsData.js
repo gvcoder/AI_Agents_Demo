@@ -189,13 +189,15 @@ export const PATTERNS = [
     num: "13",
     name: "Memory",
     category: "Capabilities",
-    framework: "LlamaIndex / LangGraph",
+    endpoint: "/api/p13-memory/run",
+    framework: "LangGraph",
     tagline: "Context window for now, a vector store or database for later.",
-    description: "Equips agents with dual memory tiers: short-term rolling conversational context and long-term searchable episodic memory.",
-    flowDiagram: "Input ➔ Agent ➔ [Short-term Context + Long-term Vector Recall] ➔ Updated Store",
+    description: "Equips agents with dual memory tiers in LangGraph: short-term rolling thread context (MemorySaver) and long-term persistent user facts (InMemoryStore) with automatic memory recall and extraction.",
+    flowDiagram: "Input ➔ [Short-Term Buffer + Long-Term Recall] ➔ Agent ➔ Write New Facts ➔ out",
     idealFor: "Personal AI companions, recurring task agents, personalized customer service.",
-    pros: ["Personalization across sessions", "Context window management"],
-    cons: ["Memory extraction and retrieval relevancy tuning challenges"]
+    pros: ["Personalization across sessions", "Context window management", "Automatic durable fact extraction"],
+    cons: ["Memory extraction and retrieval relevancy tuning challenges"],
+    sampleInput: "I'm planning a team offsite in Tokyo next month with a $12,000 budget and I prefer vegetarian-friendly venues. Based on my engineering role and tech stack, suggest 2 technical workshop topics and a 2-day agenda."
   },
   {
     id: "p14",

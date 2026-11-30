@@ -1,7 +1,7 @@
 # 🧪 Automated QA & Test Report
 
-**Last Updated:** 2026-11-29  
-**Implemented Patterns:** 12 / 20  
+**Last Updated:** 2026-11-30  
+**Implemented Patterns:** 13 / 20  
 **Build & Live Test Status:** ✅ PASS  
 
 ---
@@ -22,9 +22,10 @@
 | **10** | Self-Consistency | Native Asyncio | ✅ `/api/p10-self-consistency/run` | ✅ PASS | ✅ PASS (`start → 5x Sample → vote_tally → completed`) |
 | **11** | Tool Use | Pydantic AI | ✅ `/api/p11-tool-use/run` | ✅ PASS | ✅ PASS (`start → 4x (tool_call → observation) → completed`) |
 | **12** | Agentic RAG | LlamaIndex | ✅ `/api/p12-agentic-rag/run` | ✅ PASS | ✅ PASS (`start → 9x (Vector Query → Retrieved Chunks) → completed`) |
+| **13** | Memory | LangGraph | ✅ `/api/p13-memory/run` | ✅ PASS | ✅ PASS (2-turn cross-session: `memory_recall → step_complete → memory_write → completed`) |
 
 ---
 
-## Latest Run Notes (2026-11-29)
-- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p12`) and frontend `vite build` passed.
-- **Live SSE Smoke Test (`p12-agentic-rag` on `gemini-3.8-flash`):** Returned `HTTP 200`; LlamaIndex `FunctionAgent` executed 9 iterative `search_knowledge_base` vector queries across the 4 policy documents and emitted `Grounded Answer` (`completed`).
+## Latest Run Notes (2026-11-30)
+- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p13`) and frontend `vite build` passed.
+- **Live SSE Smoke Test (`p13-memory` on `gemini-3.8-flash`):** Executed a 2-turn cross-session test (`session_1` → `session_2` for `user_id="alex_dev"`). Both turns returned `HTTP 200`, recalling long-term facts, generating memory-grounded answers, and persisting newly extracted durable facts to `InMemoryStore`.

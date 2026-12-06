@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Play, 
   Square, 
@@ -26,9 +26,12 @@ export default function PatternWorkspace({
   setTemperature,
   onRun,
   onStop,
-  onReset
+  onReset,
+  pendingHitl,
+  onHitlResume
 }) {
   const isImplemented = !!pattern.endpoint;
+  const [hitlEditText, setHitlEditText] = useState('');
 
   return (
     <div className="flex-1 flex flex-col h-screen overflow-hidden bg-slate-950">
@@ -283,6 +286,42 @@ export default function PatternWorkspace({
                   </div>
                 );
               })
+            )}
+
+            {pendingHitl && !isRunning && (
+              <div className="p-4 rounded-xl border border-amber-500/40 bg-amber-950/20 space-y-3">
+                <div className="flex items-center space-x-2 text-amber-300 text-xs font-semibold">
+                  <AlertTriangle className="w-4 h-4" />
+                  <span>Human Approval Required (Thread: {pendingHitl.thread_id})</span>
+                </div>
+                <input
+                  type="text"
+                  value={hitlEditText}
+                  onChange={(e) => setHitlEditText(e.target.value)}
+                  placeholder="Optional operator edit/constraint (e.g. Cap transfer at $10,000)"
+                  className="w-full bg-slate-950 text-slate-200 text-xs rounded-lg px-3 py-2 border border-slate-800 focus:border-amber-500 focus:outline-none"
+                />
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={() => { onHitlResume('approve'); setHitlEditText(''); }}
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white"
+                  >
+                    Approve & Execute
+                  </button>
+                  <button
+                    onClick={() => { onHitlResume('edit', hitlEditText); setHitlEditText(''); }}
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white"
+                  >
+                    Edit & Approve
+                  </button>
+                  <button
+                    onClick={() => { onHitlResume('reject'); setHitlEditText(''); }}
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white"
+                  >
+                    Reject
+                  </button>
+                </div>
+              </div>
             )}
           </div>
         </div>

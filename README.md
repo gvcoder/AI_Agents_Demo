@@ -28,7 +28,7 @@ The 20 patterns are organized into 4 categories:
 - [x] **11. Tool Use** (`Pydantic AI`) — Type-safe structured function calling with schema validation.
 - [x] **12. Agentic RAG** (`LlamaIndex`) — Autonomous multi-turn retrieval with dynamic query rewriting and chunk grading.
 - [x] **13. Memory** (`LangGraph`) — Dual-tier memory (short-term buffer + long-term vector/key-value store).
-- [ ] **14. Human-in-the-Loop** (`LangGraph`) — Graph breakpoints pausing high-stakes actions for operator review/approval.
+- [x] **14. Human-in-the-Loop** (`LangGraph`) — Graph breakpoints pausing high-stakes actions for operator review/approval.
 - [ ] **15. Guardrails** (`NeMo / Pydantic AI`) — Input/output perimeter safety against prompt injections and PII leakage.
 
 ### 4. Multi-Agent (Collaborative & Hierarchical Topologies)
@@ -194,4 +194,9 @@ AI_Agents_Demo/
 - **Implemented Pattern 13 (Memory)** with LangGraph (`MemorySaver` + `InMemoryStore`):
   - **Short-Term Thread Context**: Bounded rolling conversation window per `thread_id` via `MemorySaver` checkpointer.
   - **Long-Term Persistent Store**: Cross-session user namespace (`("memories", user_id)`) with automatic `recall_memory` before answering and `write_memory` structured fact extraction afterwards.
+
+### Version 0.14.0 - Pattern 14: Human-in-the-Loop (HITL)
+- **Implemented Pattern 14 (Human-in-the-Loop)** with LangGraph (`MemorySaver` + `interrupt_before` + `aupdate_state` resume):
+  - **Pause Breakpoint (`/api/p14-hitl/run`)**: Extracts a structured `PendingAction` (`action_type`, `target`, `amount_or_scope`, `risk_level`) and pauses execution before `human_approval`, emitting `hitl_interrupt` with `thread_id`.
+  - **Interactive Resume (`/api/p14-hitl/resume` + React UI)**: Inline Approve / Edit & Approve / Reject controls update the checkpoint state and resume execution to an audit receipt or safe abort.
 

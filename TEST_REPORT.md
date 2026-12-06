@@ -1,7 +1,7 @@
 # 🧪 Automated QA & Test Report
 
-**Last Updated:** 2026-11-30  
-**Implemented Patterns:** 13 / 20  
+**Last Updated:** 2026-12-06  
+**Implemented Patterns:** 14 / 20  
 **Build & Live Test Status:** ✅ PASS  
 
 ---
@@ -23,9 +23,10 @@
 | **11** | Tool Use | Pydantic AI | ✅ `/api/p11-tool-use/run` | ✅ PASS | ✅ PASS (`start → 4x (tool_call → observation) → completed`) |
 | **12** | Agentic RAG | LlamaIndex | ✅ `/api/p12-agentic-rag/run` | ✅ PASS | ✅ PASS (`start → 9x (Vector Query → Retrieved Chunks) → completed`) |
 | **13** | Memory | LangGraph | ✅ `/api/p13-memory/run` | ✅ PASS | ✅ PASS (2-turn cross-session: `memory_recall → step_complete → memory_write → completed`) |
+| **14** | Human-in-the-Loop | LangGraph (`interrupt_before`) | ✅ `/api/p14-hitl/run` & `/resume` | ✅ PASS | ✅ PASS (2-step pause/resume: `hitl_interrupt (paused) → resume (completed)`) |
 
 ---
 
-## Latest Run Notes (2026-11-30)
-- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p13`) and frontend `vite build` passed.
-- **Live SSE Smoke Test (`p13-memory` on `gemini-3.8-flash`):** Executed a 2-turn cross-session test (`session_1` → `session_2` for `user_id="alex_dev"`). Both turns returned `HTTP 200`, recalling long-term facts, generating memory-grounded answers, and persisting newly extracted durable facts to `InMemoryStore`.
+## Latest Run Notes (2026-12-06)
+- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p14`) and frontend `vite build` passed.
+- **Live SSE Smoke Test (`p14-hitl` on `gemini-3.8-flash`):** Executed 2-step pause/resume test: `/run` returned `HTTP 200` and paused at `hitl_interrupt` (`status="paused"`) with `thread_id`; `/resume` (`decision="approve"`) returned `HTTP 200` and emitted `completed` with the audit outcome.

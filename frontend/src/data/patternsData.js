@@ -204,13 +204,16 @@ export const PATTERNS = [
     num: "14",
     name: "Human-in-the-Loop",
     category: "Capabilities",
+    endpoint: "/api/p14-hitl/run",
+    resumeEndpoint: "/api/p14-hitl/resume",
     framework: "LangGraph",
     tagline: "A person approves or edits before irreversible actions like payments or emails.",
-    description: "Graph breakpoint that pauses execution before high-stakes actions, rendering the state to an operator for approval, editing, or rejection.",
+    description: "Native LangGraph interrupt() breakpoint that pauses execution before high-stakes actions, persists state via MemorySaver, and awaits operator Approve / Edit / Reject to resume.",
     flowDiagram: "Agent ➔ Sensitive Action Request ➔ Paused Breakpoint ➔ Human Approval ➔ Resume",
     idealFor: "Financial transactions, email broadcasting, database deletions.",
-    pros: ["Eliminates catastrophic autonomous errors", "Builds trust and auditability"],
-    cons: ["Asynchronous pause requires state persistence"]
+    pros: ["Eliminates catastrophic autonomous errors", "Builds trust and auditability", "True checkpoint pause/resume"],
+    cons: ["Asynchronous pause requires state persistence"],
+    sampleInput: "Send a $12,500 wire transfer to Acme Cloud Vendor (Account #US-9941-88) for Q4 GPU cluster reservation and email the payment confirmation to finance@acme.example."
   },
   {
     id: "p15",

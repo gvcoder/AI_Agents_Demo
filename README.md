@@ -29,7 +29,7 @@ The 20 patterns are organized into 4 categories:
 - [x] **12. Agentic RAG** (`LlamaIndex`) — Autonomous multi-turn retrieval with dynamic query rewriting and chunk grading.
 - [x] **13. Memory** (`LangGraph`) — Dual-tier memory (short-term buffer + long-term vector/key-value store).
 - [x] **14. Human-in-the-Loop** (`LangGraph`) — Graph breakpoints pausing high-stakes actions for operator review/approval.
-- [ ] **15. Guardrails** (`NeMo / Pydantic AI`) — Input/output perimeter safety against prompt injections and PII leakage.
+- [x] **15. Guardrails** (`Pydantic AI`) — Input/output perimeter safety against prompt injections and PII leakage.
 
 ### 4. Multi-Agent (Collaborative & Hierarchical Topologies)
 - [ ] **16. Supervisor** (`LangGraph`) — Central coordinator routing work to specialist agents and synthesizing results.
@@ -199,4 +199,9 @@ AI_Agents_Demo/
 - **Implemented Pattern 14 (Human-in-the-Loop)** with LangGraph (`MemorySaver` + `interrupt_before` + `aupdate_state` resume):
   - **Pause Breakpoint (`/api/p14-hitl/run`)**: Extracts a structured `PendingAction` (`action_type`, `target`, `amount_or_scope`, `risk_level`) and pauses execution before `human_approval`, emitting `hitl_interrupt` with `thread_id`.
   - **Interactive Resume (`/api/p14-hitl/resume` + React UI)**: Inline Approve / Edit & Approve / Reject controls update the checkpoint state and resume execution to an audit receipt or safe abort.
+
+### Version 0.15.0 - Pattern 15: Guardrails
+- **Implemented Pattern 15 (Guardrails)** with Pydantic AI + deterministic regex/PII edge filters:
+  - **Input Guardrail**: Dual-layer regex + semantic `InputGuardResult` classifier blocking prompt injections and jailbreaks before invoking the core LLM.
+  - **Output Guardrail**: Automatic PII redaction (SSN, credit card, API keys, email, phone) + semantic `OutputGuardResult` compliance audit, completing **Category 3: Capabilities (11–15)**.
 

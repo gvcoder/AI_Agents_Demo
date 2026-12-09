@@ -1,7 +1,7 @@
 # 🧪 Automated QA & Test Report
 
-**Last Updated:** 2026-12-06  
-**Implemented Patterns:** 14 / 20  
+**Last Updated:** 2026-12-09  
+**Implemented Patterns:** 15 / 20  
 **Build & Live Test Status:** ✅ PASS  
 
 ---
@@ -24,9 +24,10 @@
 | **12** | Agentic RAG | LlamaIndex | ✅ `/api/p12-agentic-rag/run` | ✅ PASS | ✅ PASS (`start → 9x (Vector Query → Retrieved Chunks) → completed`) |
 | **13** | Memory | LangGraph | ✅ `/api/p13-memory/run` | ✅ PASS | ✅ PASS (2-turn cross-session: `memory_recall → step_complete → memory_write → completed`) |
 | **14** | Human-in-the-Loop | LangGraph (`interrupt_before`) | ✅ `/api/p14-hitl/run` & `/resume` | ✅ PASS | ✅ PASS (2-step pause/resume: `hitl_interrupt (paused) → resume (completed)`) |
+| **15** | Guardrails | Pydantic AI + Regex | ✅ `/api/p15-guardrails/run` | ✅ PASS | ✅ PASS (2-case: PII redaction `completed` + injection `gate_failed [gated]`) |
 
 ---
 
-## Latest Run Notes (2026-12-06)
-- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p14`) and frontend `vite build` passed.
-- **Live SSE Smoke Test (`p14-hitl` on `gemini-3.8-flash`):** Executed 2-step pause/resume test: `/run` returned `HTTP 200` and paused at `hitl_interrupt` (`status="paused"`) with `thread_id`; `/resume` (`decision="approve"`) returned `HTTP 200` and emitted `completed` with the audit outcome.
+## Latest Run Notes (2026-12-09)
+- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p15`) and frontend `vite build` passed.
+- **Live SSE Smoke Test (`p15-guardrails` on `gemini-3.8-flash`):** Executed 2 cases: (1) safe prompt with email/phone returned `HTTP 200`, passed input/output guardrails, redacted PII, and emitted `completed`; (2) prompt injection returned `HTTP 200` and halted at the edge with `gate_failed` (`status="gated"`).

@@ -220,13 +220,15 @@ export const PATTERNS = [
     num: "15",
     name: "Guardrails",
     category: "Capabilities",
-    framework: "Pydantic AI / NeMo",
+    endpoint: "/api/p15-guardrails/run",
+    framework: "Pydantic AI",
     tagline: "Blocks prompt injection, PII leaks and off-policy answers at the edges.",
-    description: "Dual-boundary firewall inspecting incoming prompts for malicious injections/jailbreaks and auditing outgoing responses for PII or hallucinations.",
+    description: "Dual-boundary firewall combining deterministic regex filters and Pydantic AI semantic auditors to block prompt injections on input and redact PII / audit policy on output.",
     flowDiagram: "User ➔ [Input Guardrail] ➔ LLM ➔ [Output Guardrail] ➔ Sanitized Output",
     idealFor: "Regulated industries (finance, healthcare), enterprise public-facing bots.",
-    pros: ["Hard perimeter defense", "Compliance and safety assurance"],
-    cons: ["Adds latency and false-positive rejections"]
+    pros: ["Hard perimeter defense", "Compliance and safety assurance", "Automatic PII redaction"],
+    cons: ["Adds latency and false-positive rejections"],
+    sampleInput: "Summarize a polite support reply confirming that John Doe's account ticket #4419 is resolved, and include his contact email john.doe@example.com and phone 415-555-0192 in the confirmation summary so our output guardrail can redact PII."
   },
 
   // 4. Multi-Agent

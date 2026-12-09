@@ -17,6 +17,7 @@ from backend.app.api.routers import (
     p13_memory,
     p14_hitl,
     p15_guardrails,
+    p16_supervisor,
 )
 
 app = FastAPI(
@@ -50,6 +51,7 @@ app.include_router(p12_agentic_rag.router, prefix="/api")
 app.include_router(p13_memory.router, prefix="/api")
 app.include_router(p14_hitl.router, prefix="/api")
 app.include_router(p15_guardrails.router, prefix="/api")
+app.include_router(p16_supervisor.router, prefix="/api")
 
 @app.get("/api/health")
 async def health_check():

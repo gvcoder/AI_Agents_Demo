@@ -1,7 +1,7 @@
 # 🧪 Automated QA & Test Report
 
 **Last Updated:** 2026-12-09  
-**Implemented Patterns:** 15 / 20  
+**Implemented Patterns:** 16 / 20  
 **Build & Live Test Status:** ✅ PASS  
 
 ---
@@ -25,9 +25,10 @@
 | **13** | Memory | LangGraph | ✅ `/api/p13-memory/run` | ✅ PASS | ✅ PASS (2-turn cross-session: `memory_recall → step_complete → memory_write → completed`) |
 | **14** | Human-in-the-Loop | LangGraph (`interrupt_before`) | ✅ `/api/p14-hitl/run` & `/resume` | ✅ PASS | ✅ PASS (2-step pause/resume: `hitl_interrupt (paused) → resume (completed)`) |
 | **15** | Guardrails | Pydantic AI + Regex | ✅ `/api/p15-guardrails/run` | ✅ PASS | ✅ PASS (2-case: PII redaction `completed` + injection `gate_failed [gated]`) |
+| **16** | Supervisor | LangGraph | ✅ `/api/p16-supervisor/run` | ✅ PASS | ✅ PASS (`start → Researcher → Coder → Writer → completed`) |
 
 ---
 
 ## Latest Run Notes (2026-12-09)
-- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p15`) and frontend `vite build` passed.
-- **Live SSE Smoke Test (`p15-guardrails` on `gemini-3.8-flash`):** Executed 2 cases: (1) safe prompt with email/phone returned `HTTP 200`, passed input/output guardrails, redacted PII, and emitted `completed`; (2) prompt injection returned `HTTP 200` and halted at the edge with `gate_failed` (`status="gated"`).
+- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p16`) and frontend `vite build` passed.
+- **Live SSE Smoke Test (`p16-supervisor` on `gemini-3.8-flash`):** Returned `HTTP 200`; Central Supervisor routed sequentially through `Researcher`, `Coder`, and `Technical Writer`, collected all 3 deliverables, and emitted `completed`.

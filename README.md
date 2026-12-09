@@ -32,7 +32,7 @@ The 20 patterns are organized into 4 categories:
 - [x] **15. Guardrails** (`Pydantic AI`) — Input/output perimeter safety against prompt injections and PII leakage.
 
 ### 4. Multi-Agent (Collaborative & Hierarchical Topologies)
-- [ ] **16. Supervisor** (`LangGraph`) — Central coordinator routing work to specialist agents and synthesizing results.
+- [x] **16. Supervisor** (`LangGraph`) — Central coordinator routing work to specialist agents and synthesizing results.
 - [ ] **17. Hierarchical Teams** (`CrewAI`) — Multi-tiered organization with managers overseeing sub-agent squads.
 - [ ] **18. Hand-off** (`OpenAI Agents SDK / Swarm`) — Decentralized peer hand-off passing session control to specialist agents.
 - [ ] **19. Agent-as-Tool** (`Smolagents / LangGraph`) — Encapsulates an autonomous sub-agent inside an ordinary tool function.
@@ -204,4 +204,9 @@ AI_Agents_Demo/
 - **Implemented Pattern 15 (Guardrails)** with Pydantic AI + deterministic regex/PII edge filters:
   - **Input Guardrail**: Dual-layer regex + semantic `InputGuardResult` classifier blocking prompt injections and jailbreaks before invoking the core LLM.
   - **Output Guardrail**: Automatic PII redaction (SSN, credit card, API keys, email, phone) + semantic `OutputGuardResult` compliance audit, completing **Category 3: Capabilities (11–15)**.
+
+### Version 0.16.0 - Pattern 16: Supervisor
+- **Implemented Pattern 16 (Supervisor)** with LangGraph (`StateGraph` hub-and-spoke):
+  - **Central Supervisor**: Dynamically routes tasks via `SupervisorDecision` (`researcher`, `coder`, `writer`, or `FINISH`), inspects returning specialist outputs, and synthesizes the final deliverable.
+  - **Specialist Workers**: Dedicated `Researcher`, `Coder`, and `Technical Writer` nodes reporting back to the supervisor.
 

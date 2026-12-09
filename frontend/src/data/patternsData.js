@@ -237,13 +237,15 @@ export const PATTERNS = [
     num: "16",
     name: "Supervisor",
     category: "Multi-Agent",
+    endpoint: "/api/p16-supervisor/run",
     framework: "LangGraph",
     tagline: "A central agent assigns work to specialists and collects their results.",
-    description: "A centralized supervisor delegates tasks to specialist worker agents (e.g. Researcher, Coder, Writer) and collates their findings.",
-    flowDiagram: "Supervisor ➔ [Worker A | Worker B | Worker C] ➔ Results flow back ➔ Supervisor",
+    description: "A centralized LangGraph supervisor dynamically routes tasks to specialist agents (Researcher, Coder, Technical Writer), collects their outputs back up, and synthesizes the final deliverable.",
+    flowDiagram: "Supervisor ➔ [Researcher | Coder | Writer] ➔ Results flow back ➔ Supervisor",
     idealFor: "Full-stack development, multidisciplinary analytical reports.",
     pros: ["Clean separation of agent domains", "Centralized control and progress tracking"],
-    cons: ["Supervisor is a single point of failure and bottleneck"]
+    cons: ["Supervisor is a single point of failure and bottleneck"],
+    sampleInput: "Design and implement a lightweight webhook signature verification service in Python using HMAC-SHA256 with replay-attack protection (timestamp window), including architecture trade-offs, FastAPI middleware code, and developer integration docs."
   },
   {
     id: "p17",

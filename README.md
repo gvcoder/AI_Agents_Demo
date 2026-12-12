@@ -33,7 +33,7 @@ The 20 patterns are organized into 4 categories:
 
 ### 4. Multi-Agent (Collaborative & Hierarchical Topologies)
 - [x] **16. Supervisor** (`LangGraph`) — Central coordinator routing work to specialist agents and synthesizing results.
-- [ ] **17. Hierarchical Teams** (`CrewAI`) — Multi-tiered organization with managers overseeing sub-agent squads.
+- [x] **17. Hierarchical Teams** (`CrewAI`) — Multi-tiered organization with managers overseeing sub-agent squads.
 - [ ] **18. Hand-off** (`OpenAI Agents SDK / Swarm`) — Decentralized peer hand-off passing session control to specialist agents.
 - [ ] **19. Agent-as-Tool** (`Smolagents / LangGraph`) — Encapsulates an autonomous sub-agent inside an ordinary tool function.
 - [ ] **20. Debate** (`AutoGen`) — Multiple agents argue opposing viewpoints before an impartial judge rules.
@@ -209,4 +209,9 @@ AI_Agents_Demo/
 - **Implemented Pattern 16 (Supervisor)** with LangGraph (`StateGraph` hub-and-spoke):
   - **Central Supervisor**: Dynamically routes tasks via `SupervisorDecision` (`researcher`, `coder`, `writer`, or `FINISH`), inspects returning specialist outputs, and synthesizes the final deliverable.
   - **Specialist Workers**: Dedicated `Researcher`, `Coder`, and `Technical Writer` nodes reporting back to the supervisor.
+
+### Version 0.17.0 - Pattern 17: Hierarchical Teams
+- **Implemented Pattern 17 (Hierarchical Teams)** with CrewAI (`Process.hierarchical`):
+  - **Executive Hierarchy**: `CEO / Executive Program Director` (`manager_agent`) delegates and coordinates across `Engineering & Architecture Lead`, `Product & GTM Strategy Lead`, and `Operations & Risk Auditor`.
+  - **Streaming Rollup**: Streams each department deliverable via `task_callback` in real time before emitting `CEO Executive Rollup`.
 

@@ -37,3 +37,6 @@ llama-index-embeddings-openai>=0.7.0
 llama-index-llms-anthropic>=0.12.0
 llama-index-llms-ollama>=0.11.0
 
+# 6. CrewAI (Hierarchical Teams)
+crewai>=1.0.0
+

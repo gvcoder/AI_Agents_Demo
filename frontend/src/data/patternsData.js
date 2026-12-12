@@ -252,13 +252,15 @@ export const PATTERNS = [
     num: "17",
     name: "Hierarchical Teams",
     category: "Multi-Agent",
+    endpoint: "/api/p17-hierarchical-teams/run",
     framework: "CrewAI",
     tagline: "Supervisors manage teams of agents, so large workflows stay manageable.",
-    description: "Multi-tiered corporate-style structure where a Top-level Executive Agent delegates to Department Leads, who in turn command individual worker agents.",
-    flowDiagram: "CEO Agent ➔ [Lead A, Lead B] ➔ [Workers a1, a2, b1, b2] ➔ Aggregated Rollup",
+    description: "Multi-tiered CrewAI Process.hierarchical structure where a CEO / Executive Manager Agent delegates and coordinates across Engineering, Product/GTM, and Operations/Risk department leads.",
+    flowDiagram: "CEO Agent ➔ [Engineering Lead, Product Lead, Ops Auditor] ➔ Aggregated Rollup",
     idealFor: "Enterprise simulation, extensive end-to-end product development.",
-    pros: ["Prevents context explosion", "Scales to dozens of agents cleanly"],
-    cons: ["Complex orchestration and communication overhead"]
+    pros: ["Prevents context explosion", "Scales to dozens of agents cleanly", "Native CrewAI Process.hierarchical"],
+    cons: ["Complex orchestration and communication overhead"],
+    sampleInput: "Launch an enterprise AI Meeting Copilot SaaS product for legal and healthcare teams with real-time transcription, SOC2/HIPAA compliance, and usage-based billing."
   },
   {
     id: "p18",

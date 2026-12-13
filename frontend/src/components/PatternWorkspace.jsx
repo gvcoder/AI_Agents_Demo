@@ -22,6 +22,10 @@ export default function PatternWorkspace({
   setTargetFormat,
   provider,
   setProvider,
+  modelName,
+  setModelName,
+  availableKeys,
+  defaultModels,
   temperature,
   setTemperature,
   onRun,
@@ -53,7 +57,7 @@ export default function PatternWorkspace({
         </div>
 
         {/* Global Controls */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2.5">
           <div className="flex items-center space-x-2 bg-slate-800/80 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
             <span className="text-slate-400">Provider:</span>
             <select
@@ -62,11 +66,32 @@ export default function PatternWorkspace({
               disabled={isRunning}
               className="bg-transparent text-white font-medium focus:outline-none cursor-pointer"
             >
-              <option value="gemini" className="bg-slate-900">Google Gemini</option>
-              <option value="openai" className="bg-slate-900">OpenAI</option>
-              <option value="anthropic" className="bg-slate-900">Anthropic Claude</option>
-              <option value="ollama" className="bg-slate-900">Local Ollama</option>
+              <option value="gemini" className="bg-slate-900">
+                Google Gemini {availableKeys?.gemini ? '✓' : '(No Key)'}
+              </option>
+              <option value="openai" className="bg-slate-900">
+                OpenAI {availableKeys?.openai ? '✓' : '(No Key)'}
+              </option>
+              <option value="anthropic" className="bg-slate-900">
+                Anthropic Claude {availableKeys?.anthropic ? '✓' : '(No Key)'}
+              </option>
+              <option value="ollama" className="bg-slate-900">
+                Local Ollama (Local)
+              </option>
             </select>
+          </div>
+
+          <div className="flex items-center space-x-1.5 bg-slate-800/80 px-2.5 py-1.5 rounded-lg border border-slate-700 text-xs">
+            <span className="text-slate-400">Model:</span>
+            <input
+              type="text"
+              value={modelName}
+              onChange={(e) => setModelName(e.target.value)}
+              disabled={isRunning}
+              placeholder={defaultModels?.[provider] || 'default'}
+              className="w-36 bg-transparent text-cyan-300 font-mono text-xs focus:outline-none placeholder:text-slate-500"
+              title="Optional model override (leave blank for provider default)"
+            />
           </div>
 
           {isImplemented && (

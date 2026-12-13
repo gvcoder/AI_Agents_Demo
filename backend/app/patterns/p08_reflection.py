@@ -56,9 +56,7 @@ async def run_reflection(
         data={"target_format": target_format},
     ).to_sse()
 
-    model_spec = get_pydantic_ai_model(provider)
-    if model_name and ":" in model_name:
-        model_spec = model_name
+    model_spec = get_pydantic_ai_model(provider, model_name)
 
     # 1. Pass 1: Initial Draft
     yield AgentEvent(

@@ -1,11 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Sidebar from './components/Sidebar';
 import PatternWorkspace from './components/PatternWorkspace';
 import { PATTERNS } from './data/patternsData';
 
+const DEFAULT_MODELS = {
+  gemini: 'gemini-3.8-flash',
+  openai: 'gpt-4o-mini',
+  anthropic: 'claude-3-5-sonnet-latest',
+  ollama: 'llama3.2',
+};
+
 export default function App() {
   const [selectedPatternId, setSelectedPatternId] = useState('p01');
   const [provider, setProvider] = useState('gemini');
+  const [modelName, setModelName] = useState('');
+  const [availableKeys, setAvailableKeys] = useState({ gemini: true, openai: false, anthropic: false, ollama: true });
+  const [defaultModels, setDefaultModels] = useState(DEFAULT_MODELS);
   const [temperature, setTemperature] = useState(0.2);
   const [targetFormat, setTargetFormat] = useState('Executive Brief');
   const [inputText, setInputText] = useState(PATTERNS[0].sampleInput || '');
@@ -13,6 +23,18 @@ export default function App() {
   const [isRunning, setIsRunning] = useState(false);
   const [abortController, setAbortController] = useState(null);
   const [pendingHitl, setPendingHitl] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/health')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (data.default_provider) setProvider(data.default_provider);
+        if (data.available_keys) setAvailableKeys(data.available_keys);
+        if (data.default_models) setDefaultModels(data.default_models);
+      })
+      .catch(() => {});
+  }, []);
 
   const selectedPattern = PATTERNS.find((p) => p.id === selectedPatternId) || PATTERNS[0];
 
@@ -78,6 +100,7 @@ export default function App() {
           input_text: inputText,
           target_format: targetFormat,
           provider: provider,
+          model_name: modelName.trim() || null,
           temperature: temperature,
         },
         controller.signal
@@ -115,6 +138,7 @@ export default function App() {
           decision,
           edited_details: editedDetails,
           provider,
+          model_name: modelName.trim() || null,
           temperature,
         },
         controller.signal
@@ -173,7 +197,11 @@ export default function App() {
         targetFormat={targetFormat}
         setTargetFormat={setTargetFormat}
         provider={provider}
-        setProvider={setProvider}
+        setProvider={(p) => { setProvider(p); setModelName(''); }}
+        modelName={modelName}
+        setModelName={setModelName}
+        availableKeys={availableKeys}
+        defaultModels={defaultModels}
         temperature={temperature}
         setTemperature={setTemperature}
         onRun={handleRun}

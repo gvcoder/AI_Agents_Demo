@@ -41,17 +41,19 @@ class ClassificationResult(BaseModel):
 # -------------------------------------------------------------------------
 # Pydantic AI Model Resolver Helper
 # -------------------------------------------------------------------------
-def get_pydantic_ai_model(provider: Optional[str] = None):
+def get_pydantic_ai_model(provider: Optional[str] = None, model_name: Optional[str] = None):
     prov = (provider or settings.DEFAULT_PROVIDER).lower()
+    if model_name and ":" in model_name:
+        return model_name
     if prov == "gemini":
-        return "google:gemini-3.8-flash"
+        return f"google:{model_name or 'gemini-3.8-flash'}"
     elif prov == "openai":
-        return "openai:gpt-4o-mini"
+        return f"openai:{model_name or 'gpt-4o-mini'}"
     elif prov == "anthropic":
-        return "anthropic:claude-3-5-sonnet-latest"
+        return f"anthropic:{model_name or 'claude-3-5-sonnet-latest'}"
     elif prov == "ollama":
-        return f"ollama:{settings.OLLAMA_DEFAULT_MODEL}"
-    return "google:gemini-3.8-flash"
+        return f"ollama:{model_name or settings.OLLAMA_DEFAULT_MODEL}"
+    return f"google:{model_name or 'gemini-3.8-flash'}"
 
 # -------------------------------------------------------------------------
 # Streamable Pattern Execution Generator
@@ -75,7 +77,7 @@ async def run_routing(
         data={"query": user_query}
     ).to_sse()
 
-    model_spec = get_pydantic_ai_model(provider)
+    model_spec = get_pydantic_ai_model(provider, model_name)
 
     # 1. Classification & Routing Gate
     yield AgentEvent(

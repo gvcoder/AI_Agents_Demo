@@ -127,9 +127,7 @@ async def run_tool_use(
         ),
     ).to_sse()
 
-    model_spec = get_pydantic_ai_model(provider)
-    if model_name and ":" in model_name:
-        model_spec = model_name
+    model_spec = get_pydantic_ai_model(provider, model_name)
 
     agent = _build_tool_agent(model_spec)
 

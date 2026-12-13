@@ -64,6 +64,14 @@ async def health_check():
             "gemini": bool(settings.GEMINI_API_KEY),
             "openai": bool(settings.OPENAI_API_KEY),
             "anthropic": bool(settings.ANTHROPIC_API_KEY),
-        }
+            "ollama": True,
+        },
+        "default_models": {
+            "gemini": "gemini-3.8-flash",
+            "openai": "gpt-4o-mini",
+            "anthropic": "claude-3-5-sonnet-latest",
+            "ollama": settings.OLLAMA_DEFAULT_MODEL,
+        },
+        "ollama_base_url": settings.OLLAMA_BASE_URL,
     }
 

@@ -88,9 +88,7 @@ async def run_guardrails(
         content=f"Inspecting incoming payload ({len(input_text)} chars) at **Input Guardrail**...",
     ).to_sse()
 
-    model_spec = get_pydantic_ai_model(provider)
-    if model_name and ":" in model_name:
-        model_spec = model_name
+    model_spec = get_pydantic_ai_model(provider, model_name)
 
     # 1. Input Guardrail — Layer A (Deterministic Regex)
     regex_hit = _check_deterministic_injection(input_text)

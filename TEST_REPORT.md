@@ -1,7 +1,7 @@
 # 🧪 Automated QA & Test Report
 
-**Last Updated:** 2026-12-12  
-**Implemented Patterns:** 17 / 20  
+**Last Updated:** 2026-12-13  
+**Implemented Patterns:** 18 / 20  
 **Build & Live Test Status:** ✅ PASS  
 
 ---
@@ -27,9 +27,10 @@
 | **15** | Guardrails | Pydantic AI + Regex | ✅ `/api/p15-guardrails/run` | ✅ PASS | ✅ PASS (2-case: PII redaction `completed` + injection `gate_failed [gated]`) |
 | **16** | Supervisor | LangGraph | ✅ `/api/p16-supervisor/run` | ✅ PASS | ✅ PASS (`start → Researcher → Coder → Writer → completed`) |
 | **17** | Hierarchical Teams | CrewAI | ✅ `/api/p17-hierarchical-teams/run` | ✅ PASS | ✅ PASS (`start → 3x step_complete (Department Deliverables) → completed`) |
+| **18** | Hand-off | OpenAI Agents SDK | ✅ `/api/p18-handoff/run` | ✅ PASS | ✅ PASS (`Triage Desk ➔ Billing (lookup_invoice) ➔ Refunds (issue_credit_memo) → completed`) |
 
 ---
 
-## Latest Run Notes (2026-12-12)
-- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p17`) and frontend `vite build` passed.
-- **Live SSE Smoke Test (`p17-hierarchical-teams` on `gemini-3.8-flash`):** Returned `HTTP 200`; CrewAI `Process.hierarchical` (`CEO / Executive Program Director` + 3 department leads) emitted 3 `step_complete` deliverables and `completed` (`CEO Executive Rollup`).
+## Latest Run Notes (2026-12-13)
+- **Verification Script:** `.venv/bin/python .agents/skills/pattern-qa-report/scripts/verify_patterns.py` — backend OpenAPI routes (`/api/health` + `p01`–`p18`) and frontend `vite build` passed.
+- **Live SSE Smoke Test (`p18-handoff` on `gemini-3.8-flash`):** Returned `HTTP 200`; `Triage Desk` handed off to `Billing Specialist` (`lookup_invoice`), which handed off to `Refunds Specialist` (`issue_credit_memo`) and emitted `completed`.

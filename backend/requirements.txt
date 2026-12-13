@@ -40,3 +40,6 @@ llama-index-llms-ollama>=0.11.0
 # 6. CrewAI (Hierarchical Teams)
 crewai>=1.0.0
 
+# 7. OpenAI Agents SDK (Hand-off)
+openai-agents[litellm]>=0.27.0
+

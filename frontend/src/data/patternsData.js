@@ -267,13 +267,15 @@ export const PATTERNS = [
     num: "18",
     name: "Hand-off",
     category: "Multi-Agent",
-    framework: "OpenAI Agents SDK / Swarm",
+    endpoint: "/api/p18-handoff/run",
+    framework: "OpenAI Agents SDK",
     tagline: "Control passes to the agent best suited for the next step, like a triage desk.",
-    description: "Decentralized peer transfer where the active agent passes the conversational baton and context directly to another specialized agent.",
-    flowDiagram: "User ➔ Agent A (Triage) ➔ Handoff ➔ Agent B (Billing) ➔ Handoff ➔ Agent C (Support)",
+    description: "Decentralized peer transfer using OpenAI Agents SDK where Triage Desk hands off the conversation to Billing Specialist, who inspects the invoice and hands off to Refunds Specialist.",
+    flowDiagram: "User ➔ Triage Desk ➔ Handoff ➔ Billing ➔ Handoff ➔ Refunds",
     idealFor: "Customer journey pipelines, multi-specialty consultations.",
-    pros: ["No monolithic supervisor bottleneck", "Natural conversational transfers"],
-    cons: ["Risk of circular hand-offs if exit criteria are poorly defined"]
+    pros: ["No monolithic supervisor bottleneck", "Natural conversational transfers", "First-class SDK handoff primitives"],
+    cons: ["Risk of circular hand-offs if exit criteria are poorly defined"],
+    sampleInput: "Hi! I was charged twice on invoice #INV-9042 ($450.00 each). Could you verify the invoice and issue a refund credit memo?"
   },
   {
     id: "p19",
